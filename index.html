@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Олимпиада · төлемдер</title>
+<style>body{margin:0;font:16px system-ui,sans-serif;background:#0fa060;color:#fff;display:grid;place-items:center;min-height:100vh}@media(prefers-color-scheme:dark){body{background:#0b3d27;color:#d9f7e8}}</style>
+</head>
+<body>
+<p id="msg">Жүктелуде…</p>
+<script>
+(function(){
+  var API = "https://script.google.com/macros/s/AKfycby8-1BY4GV_M9Ez2PwL519Pr4LGf0OxtG0N5Fl8UC7Qn5lE-7mUMVoAhkyzp9af-1fX/exec";
+  var q = new URLSearchParams(location.search), u = API + "?api=page";
+  var v = q.get("s"); if (v) u += "&s=" + encodeURIComponent(v);
+  function fail() { document.getElementById("msg").textContent = "Байланыс болмады. Интернетті тексеріп, бетті жаңартыңыз."; }
+  function go(n) {
+    fetch(u, { credentials: "omit" }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) {
+      var title = "Олимпиада · төлемдер";
+      h = h.replace("<head>", "<head><title>" + title + "</title><script>window.OLYMP_API=" + JSON.stringify(API) + "<\/script>");
+      document.open(); document.write(h); document.close();
+    }).catch(function () { if (n > 0) setTimeout(function () { go(n - 1); }, 2000); else fail(); });
+  }
+  go(2);
+})();
+</script>
+</body>
+</html>
